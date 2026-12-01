@@ -7,7 +7,8 @@ on:
     types: started
   workflow_dispatch:
   schedule:
-    - cron: 35 2 * * *
+    # 错开整点高峰，降低 schedule 延迟/任务被丢弃的风险
+    - cron: '43 2 * * *'
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
