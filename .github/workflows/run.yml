@@ -6,10 +6,11 @@ on:
   watch:
     types: started
   workflow_dispatch:
-  # 调度已交给外部 cron-job.org 通过 workflow_dispatch 触发。
-  # 内置 schedule 已停用（GitHub 高负载期会延迟/丢弃任务）。
-  # schedule:
-  #   - cron: 35 2 * * *
+  # 内置 schedule 仅作占位（保持该 workflow 的定时属性，确保 workflow_dispatch 可正常触发）。
+  # 实际调度交给外部 cron-job.org 通过 workflow_dispatch 触发。
+  # cron 设为每月 31 日才可能触发的月份（2/4/6/9/11 无 31 日），实际不会运行。
+  schedule:
+    - cron: '0 0 31 2,4,6,9,11 *'
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
