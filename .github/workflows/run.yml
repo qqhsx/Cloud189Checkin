@@ -6,8 +6,10 @@ on:
   watch:
     types: started
   workflow_dispatch:
-  schedule:
-    - cron: 35 2 * * *
+  # 调度已交给外部 cron-job.org 通过 workflow_dispatch 触发。
+  # 内置 schedule 已停用（GitHub 高负载期会延迟/丢弃任务）。
+  # schedule:
+  #   - cron: 35 2 * * *
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
